@@ -347,7 +347,7 @@ const About = () => {
           </p>
         
           <Link
-            href="/contact"
+            to="/contact"
             className="bg-gradient-to-r from-[#00C853] to-[#009624] text-white font-bold px-5 py-3 rounded-2xl shadow hover:from-[#00e676] hover:to-[#00c853] transition text-xl inline-flex items-center gap-1 active:scale-90"
           >
             Contact Us
