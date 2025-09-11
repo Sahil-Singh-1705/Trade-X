@@ -64,7 +64,7 @@ const App = () => {
                 `relative text-lg transition duration-300 ${
                   isActive
                     ? "text-[#00C853] font-semibold after:block after:h-[2px] after:w-full after:bg-[#00C853] after:mt-1"
-                    : "text-gray-400 hover:text-[#00C853]"
+                    : "text-gray-200 hover:text-[#00C853]"
                 }`
               }
             >
@@ -77,7 +77,7 @@ const App = () => {
                 `relative text-lg transition duration-300 ${
                   isActive
                     ? "text-[#00C853] font-semibold after:block after:h-[2px] after:w-full after:bg-[#00C853] after:mt-1"
-                    : "text-gray-400 hover:text-[#00C853]"
+                    : "text-gray-200 hover:text-[#00C853]"
                 }`
               }
             >
@@ -90,14 +90,14 @@ const App = () => {
                 className={`text-lg transition duration-300 cursor-pointer ${
                   openDropdown === "markets"
                     ? "text-[#00C853] font-semibold"
-                    : "text-gray-400 hover:text-[#00C853]"
+                    : "text-gray-200 hover:text-[#00C853]"
                 }`}
               >
                 Markets ▾
               </button>
               {openDropdown === "markets" && (
                 <div className="absolute left-0 top-full mt-2 w-48 bg-[#111111] border border-gray-700 rounded-lg shadow-lg">
-                  <ul className="flex flex-col text-sm text-gray-300">
+                  <ul className="flex flex-col text-sm text-gray-200">
                     {["forex", "crypto", "stocks", "metals", "commodities"].map(
                       (item) => (
                         <li key={item}>
@@ -122,14 +122,14 @@ const App = () => {
                 className={`text-lg transition duration-300 cursor-pointer ${
                   openDropdown === "tools"
                     ? "text-[#00C853] font-semibold"
-                    : "text-gray-400 hover:text-[#00C853]"
+                    : "text-gray-200 hover:text-[#00C853]"
                 }`}
               >
                 Tools ▾
               </button>
               {openDropdown === "tools" && (
                 <div className="absolute left-0 top-full mt-2 w-48 bg-[#111111] border border-gray-700 rounded-lg shadow-lg">
-                  <ul className="flex flex-col text-sm text-gray-300">
+                  <ul className="flex flex-col text-sm text-gray-200">
                     <li>
                       <NavLink
                         to="/tools/calculator"
@@ -168,7 +168,7 @@ const App = () => {
                 `relative text-lg transition duration-300 ${
                   isActive
                     ? "text-[#00C853] font-semibold after:block after:h-[2px] after:w-full after:bg-[#00C853] after:mt-1"
-                    : "text-gray-400 hover:text-[#00C853]"
+                    : "text-gray-200 hover:text-[#00C853]"
                 }`
               }
             >
