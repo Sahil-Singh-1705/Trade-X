@@ -135,24 +135,32 @@ const Contact = () => {
             <div className="flex justify-center gap-6 text-2xl text-gray-400 mt-5">
               <a
                 href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="hover:text-[#00C853] transition"
               >
                 <Facebook />
               </a>
               <a
                 href="https://x.com/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="hover:text-[#00C853] transition"
               >
                 <Twitter />
               </a>
               <a
                 href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="hover:text-[#00C853] transition"
               >
                 <Instagram />
               </a>
               <a
                 href="https://in.linkedin.com/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="hover:text-[#00C853] transition"
               >
                 <Linkedin />

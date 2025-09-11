@@ -27,7 +27,7 @@ const Home = () => {
           alt="Trading background"
           className="w-full h-[90vh] object-cover"
         />
-        <div className="absolute inset-0 flex flex-col items-center justify-center space-y-6 text-center px-4 bg-black/60">
+        <div className="absolute inset-0 flex flex-col items-center justify-center space-y-6 text-center px-4 bg-black/50">
           <h1 className="text-5xl md:text-6xl font-extrabold text-white drop-shadow-lg">
             Trade Smarter with <span className="text-[#00C853]">Trade-X</span>
           </h1>

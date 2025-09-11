@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Routes, Route, NavLink, Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Routes, Route, NavLink, Link, useLocation } from "react-router-dom";
 import {
   Facebook,
   Instagram,
@@ -27,9 +27,17 @@ const App = () => {
   const [openDropdown, setOpenDropdown] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const location = useLocation();
+
   const toggleDropdown = (menu) => {
     setOpenDropdown(openDropdown === menu ? null : menu);
   };
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    setOpenDropdown(null);
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
 
   return (
     <div className="flex flex-col min-h-screen bg-[#000000] text-gray-300">
@@ -335,16 +343,36 @@ const App = () => {
           <div>
             <h3 className="text-white font-bold text-lg mb-3">Follow Us</h3>
             <div className="flex gap-4 text-gray-400 text-2xl">
-              <a href="#" className="hover:text-[#00C853] transition">
+              <a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#00C853] transition"
+              >
                 <Facebook />
               </a>
-              <a href="#" className="hover:text-[#00C853] transition">
+              <a
+                href="https://x.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#00C853] transition"
+              >
                 <Twitter />
               </a>
-              <a href="#" className="hover:text-[#00C853] transition">
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#00C853] transition"
+              >
                 <Instagram />
               </a>
-              <a href="#" className="hover:text-[#00C853] transition">
+              <a
+                href="https://in.linkedin.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#00C853] transition"
+              >
                 <Linkedin />
               </a>
             </div>

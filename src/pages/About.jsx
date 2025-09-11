@@ -31,7 +31,7 @@ const About = () => {
           backgroundPosition: "center",
         }}
       >
-        <div className="absolute inset-0 bg-black/60"></div>
+        <div className="absolute inset-0 bg-black/50"></div>
         <div className="relative z-10 px-6">
           <h1 className="text-5xl md:text-6xl font-extrabold">
             About <span className="text-[#00C853]">Trade-X</span>
@@ -327,7 +327,7 @@ const About = () => {
       </section>
 
       <section
-        className="relative py-30 px-6 text-center w-full mt-10 shadow-lg overflow-hidden border-t border-gray-700"
+        className="relative py-30 px-6 text-center w-full shadow-lg overflow-hidden border-t border-gray-700"
         style={{
           backgroundImage: "url('/Images/trade-6.webp')",
           backgroundSize: "cover",
