@@ -177,7 +177,7 @@ const App = () => {
           </div>
 
           <button
-            className="md:hidden text-gray-300 hover:text-[#00C853]"
+            className="md:hidden text-gray-200 hover:text-[#00C853]"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
@@ -186,33 +186,38 @@ const App = () => {
 
         {mobileMenuOpen && (
           <div className="md:hidden bg-[#111111] border-t border-gray-700">
-            <ul className="flex flex-col p-4 space-y-3 text-gray-300 text-lg">
+            <ul className="flex flex-col p-4 space-y-3 text-gray-200 text-lg">
               <NavLink
                 to="/"
-                className="hover:text-[#00C853]"
+                className={({ isActive }) =>
+                  isActive ? "text-[#00C853] font-semibold" : ""
+                }
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Home
               </NavLink>
+
               <NavLink
                 to="/about"
-                className="hover:text-[#00C853]"
+                className={({ isActive }) =>
+                  isActive ? "text-[#00C853] font-semibold" : ""
+                }
                 onClick={() => setMobileMenuOpen(false)}
               >
                 About
               </NavLink>
 
               <details className="group">
-                <summary className="cursor-pointer hover:text-[#00C853]">
-                  Markets
-                </summary>
-                <ul className="ml-4 mt-2 space-y-2 text-sm text-gray-400">
+                <summary className="cursor-pointer">Markets</summary>
+                <ul className="ml-4 mt-2 space-y-2 text-sm text-gray-300">
                   {["forex", "crypto", "stocks", "metals", "commodities"].map(
                     (item) => (
                       <li key={item}>
                         <NavLink
                           to={`/markets/${item}`}
-                          className="block hover:text-[#00C853]"
+                          className={({ isActive }) =>
+                            isActive ? "text-[#00C853] font-semibold" : ""
+                          }
                           onClick={() => setMobileMenuOpen(false)}
                         >
                           {item.charAt(0).toUpperCase() + item.slice(1)}
@@ -224,14 +229,14 @@ const App = () => {
               </details>
 
               <details className="group">
-                <summary className="cursor-pointer hover:text-[#00C853]">
-                  Tools
-                </summary>
-                <ul className="ml-4 mt-2 space-y-2 text-sm text-gray-400">
+                <summary className="cursor-pointer">Tools</summary>
+                <ul className="ml-4 mt-2 space-y-2 text-sm text-gray-300">
                   <li>
                     <NavLink
                       to="/tools/calculator"
-                      className="block hover:text-[#00C853]"
+                      className={({ isActive }) =>
+                        isActive ? "text-[#00C853] font-semibold" : ""
+                      }
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       Pip Calculator
@@ -240,7 +245,9 @@ const App = () => {
                   <li>
                     <NavLink
                       to="/tools/calendar"
-                      className="block hover:text-[#00C853]"
+                      className={({ isActive }) =>
+                        isActive ? "text-[#00C853] font-semibold" : ""
+                      }
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       Economic Calendar
@@ -249,7 +256,9 @@ const App = () => {
                   <li>
                     <NavLink
                       to="/tools/margin"
-                      className="block hover:text-[#00C853]"
+                      className={({ isActive }) =>
+                        isActive ? "text-[#00C853] font-semibold" : ""
+                      }
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       Margin Calculator
@@ -260,7 +269,9 @@ const App = () => {
 
               <NavLink
                 to="/contact"
-                className="hover:text-[#00C853]"
+                className={({ isActive }) =>
+                  isActive ? "text-[#00C853] font-semibold" : ""
+                }
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Contact
