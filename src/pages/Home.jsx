@@ -45,6 +45,27 @@ const Home = () => {
         </div>
       </section>
 
+      <section className="bg-[#0a0a0a] text-gray-200 py-20 -mt-16 px-6 text-center w-full">
+        <h2 className="text-4xl md:text-5xl font-extrabold mb-6">
+          About <span className="text-[#00C853]">Trade-X</span>
+        </h2>
+
+        <p className="text-lg max-w-3xl mx-auto mb-10 text-gray-400">
+          At <span className="text-[#00C853] font-semibold">Trade-X</span>,
+          we’re on a mission to make trading smarter, simpler, and more
+          accessible for everyone. With powerful tools, real-time data, and a
+          secure platform, we help traders of all levels make confident
+          decisions in the markets.
+        </p>
+
+        <Link
+          to="/about"
+          className="inline-flex items-center gap-1 bg-gradient-to-r from-[#00C853] to-[#009624] text-white font-bold px-5 py-3 rounded-2xl shadow text-xl hover:from-[#00e676] hover:to-[#00c853] transition active:scale-90"
+        >
+          Know More <ArrowRight size={25} strokeWidth={2.5} />
+        </Link>
+      </section>
+
       <section className="max-w-6xl mx-auto mt-16 px-4">
         <div className="text-center mb-12">
           <h2 className="text-5xl font-extrabold text-white">
@@ -359,7 +380,7 @@ const Home = () => {
               </p>
               <button className="text-[#00C853] font-semibold underline underline-offset-3 cursor-pointer hover:scale-105">
                 Read More
-                <span className="inline-block transform transition-transform group-hover:translate-x-1 underline underline-offset-3 hover:scale-105"> 
+                <span className="inline-block transform transition-transform group-hover:translate-x-1 underline underline-offset-3 hover:scale-105">
                   →
                 </span>
               </button>
@@ -478,7 +499,7 @@ const Home = () => {
             Our team is here to guide you every step of the way. Get in touch
             with us today.
           </p>
-        
+
           <Link
             to="/contact"
             className="bg-gradient-to-r from-[#00C853] to-[#009624] text-white font-bold px-5 py-3 rounded-2xl shadow hover:from-[#00e676] hover:to-[#00c853] transition text-xl inline-flex items-center gap-1 active:scale-90"
