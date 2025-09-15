@@ -4,8 +4,8 @@ import { AdvancedRealTimeChart } from "react-ts-tradingview-widgets";
 const TradingViewChart = React.memo(({ 
   symbol = "BINANCE:BTCUSDT", 
   interval = "D", 
-  theme = "dark",
-  height = "610px"
+  theme = "dark", 
+  height = "610px" 
 }) => (
   <div
     className="w-full rounded-2xl border border-gray-700 overflow-hidden shadow-md"
@@ -19,14 +19,12 @@ const TradingViewChart = React.memo(({
       }
     >
       <AdvancedRealTimeChart
-        widgetProps={{
-          symbol,
-          theme,
-          interval,
-          autosize: true,
-          hide_side_toolbar: false,
-          allow_symbol_change: true,
-        }}
+        symbol={symbol}
+        theme={theme}
+        interval={interval}
+        autosize
+        hide_side_toolbar={false}
+        allow_symbol_change
       />
     </Suspense>
   </div>

@@ -9,6 +9,7 @@ import {
   X,
   Mail,
   Phone,
+  MoveRight,
 } from "lucide-react";
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -44,19 +45,19 @@ const App = () => {
       <header className="sticky top-0 z-50 bg-[#000000]/95 border-b border-gray-700 backdrop-blur-md shadow-md">
         <nav className="container mx-auto flex justify-between items-center p-4">
           <div className="text-3xl font-bold flex items-center gap-2">
-            <Link to="/" className="flex items-center gap-2">
+            <Link to="/" className="flex items-center gap-1">
               <img
                 src="/Images/trade-x.jpg"
                 alt="Logo"
-                className="w-10 h-10 object-cover"
+                className="w-11 h-11 object-cover"
               />
               <span className="text-[#00C853]">
                 Trade-<span className="text-white">X</span>
               </span>
             </Link>
           </div>
-
-          <div className="hidden md:flex gap-8 relative">
+      
+          <div className="hidden md:flex gap-8 relative ml-20">
             <NavLink
               to="/"
               end
@@ -70,7 +71,7 @@ const App = () => {
             >
               Home
             </NavLink>
-
+      
             <NavLink
               to="/about"
               className={({ isActive }) =>
@@ -83,7 +84,8 @@ const App = () => {
             >
               About
             </NavLink>
-
+      
+            
             <div className="relative">
               <button
                 onClick={() => toggleDropdown("markets")}
@@ -115,7 +117,7 @@ const App = () => {
                 </div>
               )}
             </div>
-
+      
             <div className="relative">
               <button
                 onClick={() => toggleDropdown("tools")}
@@ -161,7 +163,7 @@ const App = () => {
                 </div>
               )}
             </div>
-
+      
             <NavLink
               to="/contact"
               className={({ isActive }) =>
@@ -175,6 +177,24 @@ const App = () => {
               Contact
             </NavLink>
           </div>
+      
+          <div className="hidden md:flex gap-2">
+          <button
+            type="button"
+            className="border-2 border-[#00C853] text-[#00C853] px-4 py-2 rounded-xl flex items-center gap-1 hover:bg-[#00C853] hover:text-white transition font-semibold cursor-pointer active:scale-90"
+          >
+            Login
+            <MoveRight size={16} strokeWidth={2.5} />
+          </button>
+          
+          <button
+            type="button"
+            className="bg-gradient-to-r from-[#00C853] to-[#009624] text-white px-4 py-2 rounded-xl shadow flex items-center gap-1 hover:from-[#00e676] hover:to-[#00c853] transition font-semibold cursor-pointer active:scale-90"
+          >
+            Signup
+            <MoveRight size={16} strokeWidth={2.5} />
+          </button>
+          </div>
 
           <button
             className="md:hidden text-gray-200 hover:text-[#00C853]"
@@ -183,7 +203,7 @@ const App = () => {
             {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
         </nav>
-
+  
         {mobileMenuOpen && (
           <div className="md:hidden bg-[#111111] border-t border-gray-700">
             <ul className="flex flex-col p-4 space-y-3 text-gray-200 text-lg">

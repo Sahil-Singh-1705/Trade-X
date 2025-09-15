@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -18,6 +18,70 @@ import {
 
 const Home = () => {
   const [openIndex, setOpenIndex] = useState(null);
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js";
+    script.async = true;
+    script.innerHTML = JSON.stringify({
+      colorTheme: "dark",
+      dateRange: "12M",
+      showChart: true,
+      locale: "en",
+      largeChartUrl: "",
+      isTransparent: false,
+      width: "100%",
+      height: "500",
+      tabs: [
+        {
+          title: "Forex",
+          symbols: [
+            { s: "FX:EURUSD", d: "EUR/USD" },
+            { s: "FX:GBPUSD", d: "GBP/USD" },
+            { s: "FX:USDJPY", d: "USD/JPY" },
+            { s: "FX:USDCHF", d: "USD/CHF" },
+            { s: "FX:AUDUSD", d: "AUD/USD" },
+          ],
+        },
+        {
+          title: "Crypto",
+          symbols: [
+            { s: "BINANCE:BTCUSDT", d: "Bitcoin" },
+            { s: "BINANCE:ETHUSDT", d: "Ethereum" },
+            { s: "BINANCE:BNBUSDT", d: "BNB" },
+            { s: "BINANCE:SOLUSDT", d: "Solana" },
+            { s: "BINANCE:XRPUSDT", d: "XRP" },
+          ],
+        },
+        {
+          title: "Indices",
+          symbols: [
+            { s: "FOREXCOM:SPXUSD", d: "S&P 500" },
+            { s: "FOREXCOM:NSXUSD", d: "Nasdaq 100" },
+            { s: "FOREXCOM:DJI", d: "Dow 30" },
+            { s: "INDEX:NKY", d: "Nikkei 225" },
+            { s: "INDEX:DAX", d: "DAX" },
+          ],
+        },
+        {
+          title: "Commodities",
+          symbols: [
+            { s: "TVC:GOLD", d: "Gold" },
+            { s: "TVC:SILVER", d: "Silver" },
+            { s: "TVC:USOIL", d: "Crude Oil" },
+            { s: "TVC:NGAS", d: "Natural Gas" },
+          ],
+        },
+      ],
+    });
+
+    const container = document.getElementById("tradingview-widget");
+    container.appendChild(script);
+
+    return () => {
+      container.innerHTML = "";
+    };
+  }, []);
 
   return (
     <div className="text-center space-y-16">
@@ -199,35 +263,22 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="max-w-6xl mx-auto mt-20 px-4">
-        <h2 className="text-5xl font-extrabold text-white text-center mb-4">
-          Popular <span className="text-[#00C853]">Forex Pairs</span>
-        </h2>
-        <p className="text-gray-400 text-center mb-12 max-w-2xl mx-auto">
-          Track and trade the most popular currency pairs with real-time rates.
-        </p>
-
-        <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
-          <div className="bg-[#111111] border border-gray-700 p-6 rounded-xl shadow-md hover:border-[#00C853] transition transform hover:scale-105 text-center">
-            <h3 className="text-xl font-bold text-[#00C853]">EUR/USD</h3>
-            <p className="text-gray-400 mt-2">Euro / US Dollar</p>
-            <p className="text-green-400 font-bold mt-1">1.1050 ↑</p>
-          </div>
-          <div className="bg-[#111111] border border-gray-700 p-6 rounded-xl shadow-md hover:border-[#00C853] transition transform hover:scale-105 text-center">
-            <h3 className="text-xl font-bold text-[#00C853]">GBP/USD</h3>
-            <p className="text-gray-400 mt-2">British Pound / US Dollar</p>
-            <p className="text-red-400 font-bold mt-1">1.2952 ↓</p>
-          </div>
-          <div className="bg-[#111111] border border-gray-700 p-6 rounded-xl shadow-md hover:border-[#00C853] transition transform hover:scale-105 text-center">
-            <h3 className="text-xl font-bold text-[#00C853]">USD/JPY</h3>
-            <p className="text-gray-400 mt-2">US Dollar / Japanese Yen</p>
-            <p className="text-green-400 font-bold mt-1">135.25 ↑</p>
-          </div>
-          <div className="bg-[#111111] border border-gray-700 p-6 rounded-xl shadow-md hover:border-[#00C853] transition transform hover:scale-105 text-center">
-            <h3 className="text-xl font-bold text-[#00C853]">AUD/USD</h3>
-            <p className="text-gray-400 mt-2">Australian Dollar / US Dollar</p>
-            <p className="text-green-400 font-bold mt-1">0.6700 ↑</p>
-          </div>
+      <section className="bg-[#000000] text-gray-200 px-6 w-full">
+        <div className="max-w-6xl mx-auto text-center">
+          <h2 className="text-5xl font-extrabold mb-4">
+            Live <span className="text-[#00C853]">Market Overview</span>
+          </h2>
+      
+          <p className="text-lg text-gray-400 max-w-3xl mx-auto mb-10">
+            Stay updated with the latest price movements across <span className="text-gray-100 font-semibold">Forex, Crypto,
+            Indices, and Commodities</span> — all in real time. This dashboard helps you
+            track global markets at a glance so you never miss an opportunity.
+          </p>
+      
+          <div
+            id="tradingview-widget"
+            className="rounded-xl overflow-hidden shadow border border-gray-700"
+          ></div>
         </div>
       </section>
 
